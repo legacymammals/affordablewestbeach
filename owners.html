@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For West Beach owners</title>
-<meta name="description" content="Join West Beach Hosts, or confirm the icons on your West Beach rental’s listing.">
+<title>List your West Beach rental</title>
+<meta name="description" content="Add your West Beach rental to Affordable West Beach, or confirm the icons on your listing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Rufina:wght@700&display=swap">
 <style>
+html{overflow-x:clip}
 :root{color-scheme:light;--cream:#fef0d4;--teal:#0b3746;--deep:#0c445c;--coral:#bf381d;--line:#0b374640}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--cream)}
@@ -106,6 +107,7 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 .sheet [aria-invalid=true]{border-color:var(--coral);outline:2px solid var(--coral)}
 .err{color:var(--coral);border:1.5px solid var(--coral);padding:14px 18px;margin-bottom:32px;font-weight:500}
 .how{border-block:1px solid var(--line);padding:20px 0;margin-bottom:26px;overflow-wrap:anywhere}.how b,#ready b{font-weight:500}
+.hint{font-size:18px;margin-top:8px}
 .btn{font:500 19px Jost,sans-serif}.quiet{background:var(--sea)}
 #ready{margin-top:56px;padding-top:44px;border-top:1px solid var(--line);outline:0;display:grid;gap:18px}#ready h2{font-size:clamp(30px,3.4vw,42px)}#ready>label{margin:8px 0 -8px}#ready-said{margin-left:10px}
 </style>
@@ -113,76 +115,61 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 <body>
 
 <header class="top"><div><nav aria-label="Main"><a href="index.html">Affordable West Beach</a></nav>
-<h1>For West Beach owners</h1>
-<p>West Beach Hosts is a group of West Beach rental owners and operators asking the California Coastal Commission to remove the one-per-owner and one-per-lot limits in West Beach.</p>
-<p>It’s free to join, with no dues. We’ll send you updates on the Commission’s review, and we’ll name your business in a letter only if you say yes below. Questions? Email Sean at <a href="mailto:themarlowesb@gmail.com">themarlowesb@gmail.com</a>.</p></div><img src="photos/pelican-1100.webp" srcset="photos/pelican-760.webp 760w, photos/pelican-1100.webp 1100w" sizes="(min-width:700px) 44vw, 84vw" width="1100" height="646" alt=""></header>
+<h1>List your West Beach rental</h1>
+<p>Add your rental to Affordable West Beach, or confirm the icons for one that’s already listed.</p>
+<p>To change a listing or have it taken off, email <a href="mailto:themarlowesb@gmail.com?subject=Affordable%20West%20Beach">themarlowesb@gmail.com</a>.</p></div><img src="photos/pelican-1100.webp" srcset="photos/pelican-760.webp 760w, photos/pelican-1100.webp 1100w" sizes="(min-width:700px) 44vw, 84vw" width="1100" height="646" alt=""></header>
 <main class="sheet">
 <form id="join" novalidate>
 <p class="err" id="join-err" role="alert" tabindex="-1" hidden></p>
-<fieldset><legend>About you</legend>
+<fieldset><legend>Your rental</legend>
+<div class="q"><label for="f-rental">Name of the rental</label><input id="f-rental" name="rental" required></div>
+<div class="q"><label for="f-site">Link to its website</label><input id="f-site" name="site" inputmode="url" autocapitalize="none" autocomplete="url" required></div>
+<div class="q"><label for="f-where">Street or area in West Beach</label><input id="f-where" name="where" required></div>
+<div class="q"><label for="f-units">How many units are there?</label><input id="f-units" name="units" type="number" inputmode="numeric" min="1" step="1" required></div>
+<div class="q"><label for="f-sleeps">How many guests does each unit sleep?</label><input id="f-sleeps" name="sleeps" aria-describedby="h-sleeps" required><p class="hint" id="h-sleeps">If the units differ, give the range, like 2 to 6.</p></div>
+</fieldset>
+<fieldset><legend>Icons for your listing</legend>
+<div class="q" role="group" aria-labelledby="l-true"><b id="l-true">Tick each one that’s true of every unit</b><div class="opts tall">
+<label><input type="checkbox" id="f-kitchen" name="kitchen" value="Yes"> Every unit has a full kitchen.</label>
+<label><input type="checkbox" id="f-midweek" name="midweek" value="Yes"> Every unit has a midweek discount for Californian families.</label>
+<label><input type="checkbox" id="f-tax" name="tax" value="Yes"> The City’s hotel tax is paid for every unit.</label></div></div>
+</fieldset>
+<fieldset><legend>How to reach you</legend>
 <div class="q"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-<div class="q"><label for="f-biz">Business name <span>if any</span></label><input id="f-biz" name="biz" autocomplete="organization"></div>
-<div class="q" role="radiogroup" aria-labelledby="l-role"><b id="l-role">You are</b><div class="opts">
-<label><input type="radio" id="f-o1" name="role" value="Owner" required> Owner</label><label><input type="radio" id="f-o2" name="role" value="Rental manager"> Rental manager</label><label><input type="radio" id="f-o3" name="role" value="Inn operator"> Inn operator</label><label><input type="radio" id="f-o4" name="role" value="Other"> Other</label></div></div>
-<div class="q"><label for="f-units">How many short-term rental units do you own or manage in West Beach?</label><input id="f-units" name="units" type="number" inputmode="numeric" min="0" step="1" required></div>
-<div class="q"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-<div class="q"><label for="f-phone">Phone <span>optional</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="q"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-email" required><p class="hint" id="h-email">We’ll email you about your listing and about West Beach Hosts, our group of rental owners.</p></div>
 </fieldset>
-<fieldset><legend>Letters to the Coastal Commission</legend>
-<div class="q" role="radiogroup" aria-labelledby="l-list"><b id="l-list">May we list your business as a member of West Beach Hosts in letters to the Coastal Commission?</b><div class="opts">
-<label><input type="radio" id="f-o5" name="list" value="Yes" required> Yes</label><label><input type="radio" id="f-o6" name="list" value="No"> No</label></div></div>
-<div class="q" role="radiogroup" aria-labelledby="l-sign"><b id="l-sign">Will you sign the West Beach Hosts letter to Commission staff?</b><div class="opts">
-<label><input type="radio" id="f-o7" name="sign" value="Yes" required> Yes</label><label><input type="radio" id="f-o8" name="sign" value="No"> No</label><label><input type="radio" id="f-o9" name="sign" value="Send it to me first"> Send it to me first</label></div></div>
-</fieldset>
-<fieldset id="icons"><legend>Icons for your listing <span>optional</span></legend>
-<p>West Beach rentals are already listed on this site. An icon goes on yours once you tick it here, and only if it’s true of every unit you have on the site.</p>
-<div class="q"><label for="f-rental">Your rental and its website</label><textarea id="f-rental" name="rental" rows="2"></textarea></div>
-<div class="q" role="group" aria-labelledby="l-true"><b id="l-true">Tick what is true of every unit</b><div class="opts tall">
-<label><input type="checkbox" id="f-o10" name="kitchen" value="Every unit has a full kitchen."> Every unit has a full kitchen.</label>
-<label><input type="checkbox" id="f-o11" name="midweek" value="Every unit has a midweek discount for Californian families."> Every unit has a midweek discount for Californian families.</label>
-<label><input type="checkbox" id="f-o12" name="tax" value="The City’s hotel tax (TOT) is paid for every unit."> The City’s hotel tax (TOT) is paid for every unit.</label></div></div>
-<div class="q"><label for="f-by">Name of the owner confirming this</label><input id="f-by" name="by"></div>
-</fieldset>
-<fieldset><legend>Anything else</legend>
-<div class="q"><label for="f-note">Anything you want us to know <span>optional</span></label><textarea id="f-note" name="note" rows="4"></textarea></div>
-</fieldset>
-<p class="how"><b>This page doesn’t send anything.</b> The button puts your answers in an email to themarlowesb@gmail.com. It reaches us when you send it from your own mail app.</p>
+<p class="how"><b>This page doesn’t send anything by itself.</b> The button puts your answers in an email to themarlowesb@gmail.com. It reaches us when you send it from your own mail app.</p>
 <button class="btn" type="submit">Write my email</button>
 </form>
 <section id="ready" tabindex="-1" aria-labelledby="ready-h" hidden>
 <h2 id="ready-h">Your email is written, not sent</h2>
-<p id="ready-how"></p>
+<p id="ready-how">Open it, check your answers, then press Send there. We’ll look at your rental before we add it.</p>
 <p><a class="btn" id="ready-open" href="#ready">Open it in my mail app</a></p>
 <p>No mail app, or nothing opened? Copy your answers and email them to <b>themarlowesb@gmail.com</b>.</p>
 <label for="ready-text">Your answers</label>
-<textarea id="ready-text" rows="14" readonly></textarea>
+<textarea id="ready-text" rows="12" readonly></textarea>
 <p><button class="btn quiet" type="button" id="ready-copy">Copy my answers</button> <span id="ready-said" role="status"></span></p>
 </section>
 <script>
 (function(){
-  var TO='themarlowesb@gmail.com', MAX=1900; // some mail apps cut longer links
+  var TO='themarlowesb@gmail.com';
   var $=function(i){return document.getElementById(i)}, f=$('join'), err=$('join-err');
-  var val=function(n){var e=f.elements[n];return String(e&&e.value||'').trim()};
+  var val=function(n){return f.elements[n].value.trim()}, tick=function(n){return f.elements[n].checked?'Yes':'Not ticked'};
   function problems(){
-    var p=[], need=function(bad,el,msg){if(bad)p.push([el,msg])}, el=function(n){var e=f.elements[n];return e.tagName?e:e[0]};
-    need(!val('name'),el('name'),'your name');
-    need(!val('role'),el('role'),'whether you’re an owner, manager or operator');
-    need(!/^\d+$/.test(val('units')),el('units'),'how many units you have, as a whole number');
-    need(!val('email')||!el('email').checkValidity(),el('email'),'an email address we can write to');
-    need(!val('list'),el('list'),'whether we may list your business');
-    need(!val('sign'),el('sign'),'whether you’ll sign the letter');
-    if(ticks().length){need(!val('rental'),el('rental'),'which rental the icons are for');need(!val('by'),el('by'),'the name of the owner confirming the icons')}
+    var p=[], need=function(bad,n,msg){if(bad)p.push([f.elements[n],msg])};
+    need(!val('rental'),'rental','the name of the rental');
+    need(!/^\S+\.\S{2,}$/.test(val('site')),'site','the link to its website');
+    need(!val('where'),'where','its street or area');
+    need(!/^[1-9]\d*$/.test(val('units')),'units','how many units there are, as a whole number');
+    need(!/\d/.test(val('sleeps')),'sleeps','how many guests each unit sleeps');
+    need(!val('name'),'name','your name');
+    need(!val('email')||!f.elements.email.checkValidity(),'email','an email address we can write to');
     return p;
   }
-  function ticks(){return ['kitchen','midweek','tax'].filter(function(n){return f.elements[n].checked}).map(function(n){return f.elements[n].value})}
-  function letter(){
-    var L=['Hi Sean,','','I’d like to join West Beach Hosts. Here are my answers.',''], add=function(q,a){if(a)L.push(q+': '+a)};
-    add('Name',val('name'));add('Business',val('biz'));add('I am',val('role'));add('West Beach units I own or manage',val('units'));add('Email',val('email'));add('Phone',val('phone'));
-    L.push('');add('List my business as a member in letters to the Coastal Commission',val('list'));add('Sign the letter to Commission staff',val('sign'));
-    var t=ticks();
-    if(t.length||val('rental')){L.push('','For my listing on affordablewestbeach.com');add('Rental',val('rental'));t.forEach(function(x){L.push('- '+x)});add('Confirmed by',val('by'))}
-    if(val('note'))L.push('','Anything else: '+val('note'));
-    return L.join('\n');
+  function answers(){
+    return [['Rental',val('rental')],['Website',val('site')],['Street or area',val('where')],['Units',val('units')],['Guests per unit',val('sleeps')],
+      ['Full kitchen in every unit',tick('kitchen')],['Midweek discount for Californian families, every unit',tick('midweek')],['Hotel tax paid for every unit',tick('tax')],
+      ['Name',val('name')],['Email',val('email')]];
   }
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
@@ -193,16 +180,15 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
       err.textContent='Please add '+p.map(function(x){return x[1]}).join('; ')+'.';err.hidden=false;$('ready').hidden=true;p[0][0].focus();return;
     }
     err.hidden=true;
-    var body=letter(), url='mailto:'+TO+'?subject='+encodeURIComponent('Join West Beach Hosts: '+val('name'))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n')), fits=url.length<=MAX;
+    var body='Hi Sean,\n\nHere are the details for our listing on affordablewestbeach.com.\n\n'+answers().map(function(a){return a.join(': ')}).join('\n');
     $('ready-text').value=body;$('ready-said').textContent='';
-    $('ready-open').parentNode.hidden=!fits;$('ready-open').href=fits?url:'#ready';
-    $('ready-how').textContent=fits?'Open it, check your answers, then press Send there. You’re on the list once we get it.':'Your answers are too long for some mail apps to open, so please copy them into an email.';
+    $('ready-open').href='mailto:'+TO+'?subject='+encodeURIComponent('West Beach listing: '+val('rental'))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
     $('ready').hidden=false;$('ready').focus();
   });
   f.addEventListener('input',function(){$('ready').hidden=true}); // edited answers need a fresh email
   $('ready-copy').addEventListener('click',function(){
     var t=$('ready-text'), said=$('ready-said'), ok=function(){said.textContent='Copied. Paste it into an email to '+TO+'.'},
-        hand=function(){t.focus();t.select();var d=false;try{d=document.execCommand('copy')}catch(e){}d?ok():said.textContent='Your answers are selected. Copy them from there.'};
+        hand=function(){t.focus();t.select();var d=false;try{d=document.execCommand('copy')}catch(e){}if(d)ok();else said.textContent='Your answers are selected. Copy them from there.'};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,hand);else hand();
   });
 })();
