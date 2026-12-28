@@ -108,8 +108,8 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 .err{color:var(--coral);border:1.5px solid var(--coral);padding:14px 18px;margin-bottom:32px;font-weight:500}
 .how{border-block:1px solid var(--line);padding:20px 0;margin-bottom:26px;overflow-wrap:anywhere}.how b,#ready b{font-weight:500}
 .hint{font-size:18px;margin-top:8px}
-.btn{font:500 19px Jost,sans-serif}.quiet{background:var(--sea)}
-#ready{margin-top:56px;padding-top:44px;border-top:1px solid var(--line);outline:0;display:grid;gap:18px}#ready h2{font-size:clamp(30px,3.4vw,42px)}#ready>label{margin:8px 0 -8px}#ready-said{margin-left:10px}
+.btn{font:500 19px Jost,sans-serif}.btn[disabled]{opacity:.6;cursor:wait}.quiet{background:var(--sea)}
+.after{margin-top:56px;padding-top:44px;border-top:1px solid var(--line);outline:0;display:grid;gap:18px}#done{margin-top:0;padding-top:0;border:0}.after h2{font-size:clamp(30px,3.4vw,42px)}#ready>label{margin:8px 0 -8px}#ready-said{margin-left:10px}
 </style>
 </head>
 <body>
@@ -138,10 +138,16 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 <div class="q"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div class="q"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-email" required><p class="hint" id="h-email">We’ll email you about your listing and about West Beach Hosts, our group of rental owners.</p></div>
 </fieldset>
-<p class="how"><b>This page doesn’t send anything by itself.</b> The button puts your answers in an email to themarlowesb@gmail.com. It reaches us when you send it from your own mail app.</p>
-<button class="btn" type="submit">Write my email</button>
+<p class="how">Your answers go to West Beach Hosts through Web3Forms, a form service that emails them to us and keeps a copy. <a href="https://web3forms.com/privacy" rel="noopener">How Web3Forms handles data</a></p>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Send my listing</button>
 </form>
-<section id="ready" tabindex="-1" aria-labelledby="ready-h" hidden>
+<section id="done" class="after" tabindex="-1" aria-labelledby="done-h" hidden>
+<h2 id="done-h">Thank you, we have your details</h2>
+<p>We’ll look at your rental before we add it or turn on its icons, and we’ll email you if we have a question.</p>
+<p><a href="index.html">Back to Affordable West Beach</a></p>
+</section>
+<section id="ready" class="after" tabindex="-1" aria-labelledby="ready-h" hidden>
 <h2 id="ready-h">Your email is written, not sent</h2>
 <p id="ready-how">Open it, check your answers, then press Send there. We’ll look at your rental before we add it.</p>
 <p><a class="btn" id="ready-open" href="#ready">Open it in my mail app</a></p>
@@ -152,7 +158,7 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 </section>
 <script>
 (function(){
-  var TO='themarlowesb@gmail.com';
+  var TO='themarlowesb@gmail.com', KEY='911767e1-bb67-478d-a5ac-1354829bff78'; // the form's public ID, not a secret
   var $=function(i){return document.getElementById(i)}, f=$('join'), err=$('join-err');
   var val=function(n){return f.elements[n].value.trim()}, tick=function(n){return f.elements[n].checked?'Yes':'Not ticked'};
   function problems(){
@@ -180,11 +186,27 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
       err.textContent='Please add '+p.map(function(x){return x[1]}).join('; ')+'.';err.hidden=false;$('ready').hidden=true;p[0][0].focus();return;
     }
     err.hidden=true;
+    if(KEY)send();else email();
+  });
+  function email(){ // writes the answers into an email for the owner to send
     var body='Hi Sean,\n\nHere are the details for our listing on affordablewestbeach.com.\n\n'+answers().map(function(a){return a.join(': ')}).join('\n');
     $('ready-text').value=body;$('ready-said').textContent='';
     $('ready-open').href='mailto:'+TO+'?subject='+encodeURIComponent('West Beach listing: '+val('rental'))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
     $('ready').hidden=false;$('ready').focus();
-  });
+  }
+  function send(){
+    var b=f.querySelector('button[type=submit]'), label=b.textContent, stop=new AbortController(), t=setTimeout(function(){stop.abort()},20000);
+    var d={access_key:KEY,subject:'West Beach listing: '+val('rental'),from_name:'Affordable West Beach',botcheck:f.elements.botcheck.checked};
+    answers().forEach(function(a){d[a[0]==='Email'?'email':a[0]]=a[1]});
+    b.disabled=true;b.textContent='Sending';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),signal:stop.signal})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw 0})})
+      .then(function(){f.reset();f.hidden=true;$('ready').hidden=true;$('done').hidden=false;$('done').focus()})
+      .catch(function(){ // everything typed stays in the form
+        email();err.textContent='We couldn’t confirm that your details reached us. They’re still here, so you can try again, or send them by email below.';err.hidden=false;err.focus();
+      })
+      .then(function(){clearTimeout(t);b.disabled=false;b.textContent=label});
+  }
   f.addEventListener('input',function(){$('ready').hidden=true}); // edited answers need a fresh email
   $('ready-copy').addEventListener('click',function(){
     var t=$('ready-text'), said=$('ready-said'), ok=function(){said.textContent='Copied. Paste it into an email to '+TO+'.'},
