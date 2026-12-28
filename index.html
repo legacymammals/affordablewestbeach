@@ -2,10 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Affordable West Beach</title>
-<style>body{margin:0;padding:2rem;min-height:100vh;box-sizing:border-box;display:grid;place-items:center;background:#f6f4ef;color:#233b3b;font-family:Georgia,serif;text-align:center}h1{font-size:clamp(2rem,7vw,4rem);font-weight:400;margin-bottom:1rem}p{font:1rem/1.5 system-ui,sans-serif;color:#435b5b}</style>
+<meta name="description" content="Short-term rentals in West Beach, Santa Barbara. Sand, harbor and pier in one walkable neighborhood, with the mountains behind.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Rufina:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fef0d4;--teal:#0b3746;--deep:#0c445c;--coral:#bf381d;--line:#0b374640}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--teal);font:400 20px/1.6 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Rufina,"Bodoni 72","Playfair Display",Georgia,serif}
+h1,h2,h3{font-weight:700;line-height:1;margin:0}
+h2{letter-spacing:-.012em}
+p{margin:0;text-wrap:pretty}img,svg,picture{display:block}figure{margin:0}
+a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:1.5px;text-underline-offset:6px}a:hover{color:var(--coral)}
+a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.caps{font:500 15px/1.4 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.draft{background:var(--teal);color:var(--cream);text-align:center;padding:9px 16px;font-size:16px;line-height:1.4}
+.btn{display:inline-block;padding:15px 34px 16px;background:var(--teal);color:var(--cream);font:500 19px/1.3 Jost,sans-serif;text-decoration:none;border:0;border-radius:0;cursor:pointer}.btn:hover{background:var(--coral);color:#fff}
+/* a scene: the art runs edge to edge, the type sits in it, and the cutouts pass in front of the type */
+.scene{position:relative}.scene .back,.scene .front{width:100%;height:auto}.scene .front{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.type{position:absolute;z-index:1;white-space:nowrap}.scene .ridge{top:57.6vw}
+
+/* phone */
+.d{display:none}
+h1{text-align:center}h1 span,h1 i{display:block;font-style:normal}
+h1 .caps{font-size:3.9vw;letter-spacing:.34em;margin-right:-.34em}
+h1 .big{font-size:21.4vw;line-height:.93;letter-spacing:.005em;margin:2.4vw 0 3.2vw}
+#top .type{left:23vw;right:2vw;top:14vw}
+nav a{white-space:nowrap;text-decoration:none;display:inline-block;padding:9px 0}nav a:hover{text-decoration:underline}
+#top nav{display:flex;justify-content:center;gap:24px;font-size:18px;margin-top:22px}
+.tag{font-size:25px;line-height:1.28;text-align:center;padding:0 9vw;margin-top:3vw;text-wrap:balance}
+.hello{padding:88px 6vw 76px}.hello h2{font-size:11.4vw;line-height:1.02;text-wrap:balance}.hello p{font-size:22px;line-height:1.52;margin-top:26px}
+#place{background:var(--deep);color:var(--cream)}
+#place h2{font-size:18.4vw;line-height:.94;color:var(--teal);left:0;right:0;top:32vw;text-align:center}
+#place .say{padding:0 7vw;margin-top:-23vw;position:relative;z-index:3}
+.say p+p{margin-top:16px}
+.fly{position:relative;z-index:4;pointer-events:none}
+#place .fly{width:92vw;height:auto;margin:14px 0 0 6vw}
+#foot{background:var(--deep)}
+#foot h2{position:static;color:var(--cream);font-size:11.6vw;line-height:1.04;padding:8vw 7vw 9vw}
+#foot ul{list-style:none;margin:0;padding:0;left:6vw;top:7vw;font-size:5.8vw;line-height:7.35vw;font-weight:700;letter-spacing:-.005em}
+.train{padding:10px 7vw 92px;background:var(--cream)}.train p:first-child{font-size:27px;line-height:1.24;font-weight:700}.train p+p{margin-top:16px}
+#stays h2{font-size:9.9vw;line-height:1.05;left:28.5vw;top:57vw}
+.guide{padding:84px 6vw 0;max-width:1180px;margin:auto}
+.guide header{text-align:center;max-width:720px;margin:auto}.guide header .caps{font-size:17px}.guide header p+p{margin-top:16px}
+.first{display:grid;gap:34px;margin:60px 0 64px}
+.arches{display:grid;grid-template-columns:1.32fr 1fr;gap:14px;align-items:end}
+.arches img{width:100%;height:112vw;max-height:none;object-fit:cover;border-radius:50vw 50vw 0 0}.arches img:first-child{height:84vw;object-position:62% 50%}.arches img:last-child{height:62vw;object-position:44% 50%}
+.first h3{font-size:39px;line-height:1.04}.where{color:var(--coral);font-weight:500}.first .where{margin-top:10px}.first p:not(.where){margin-top:14px}.first .btn{margin-top:28px}
+.ok{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:16px 26px;font-weight:500}.ok li{display:flex;align-items:center;gap:10px;white-space:nowrap}.ok svg{width:42px;height:42px;flex:none}
+.entry{padding:26px 0 24px;border-top:1px solid var(--line)}.entry h3{font-size:28px;line-height:1.1}.entry .dots{display:none}.entry .where{display:block;margin-top:7px;font:500 20px/1.4 Jost,sans-serif}.entry .about{margin-top:8px}
+.to{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px;font-weight:500}.to a{padding:8px 0}
+#sail{background:var(--deep);color:var(--cream);margin-top:52vw}
+#sail .mast{position:absolute;left:0;bottom:100%;width:100%;height:auto}
+#sail h2{font-size:8.7vw;line-height:1.08;position:relative;z-index:3;padding:0 7vw;margin-top:-24vw}
+.owners{background:var(--deep);color:var(--cream)}.owners,footer,#foot{margin-top:-1px}.owners{position:relative}.owners .in{padding:96px 7vw 72px;max-width:1180px;margin:auto}
+.owners h2{font-size:9.4vw;line-height:1.05}.owners p{margin-top:20px;max-width:32em}.owners .btn{background:var(--cream);color:var(--teal);margin-top:30px}.owners .btn:hover{background:var(--coral);color:#fff}.owners a:not(.btn){color:var(--cream)}
+.what{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:22px}.what li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;align-items:center;line-height:1.4}.what svg{width:54px;height:54px}
+footer{background:var(--deep);color:var(--cream);font-size:17px}footer .in{padding:30px 7vw 44px;max-width:1180px;margin:auto;border-top:1px solid #fef0d440}footer p+p{margin-top:8px}footer a:hover{color:var(--cream)}
+
+@media(min-width:700px){
+.d{display:inline}.m{display:none}
+body{font-size:21px}
+h1 .caps{font-size:1.85vw}h1 .big{font-size:12.7vw;line-height:.9;margin:1.5vw 0 1.9vw}
+#top .type{left:51.5vw;right:2vw;top:9.8vw}
+#top nav{position:absolute;z-index:3;right:4vw;top:1.6vw;margin:0;gap:2.6vw;font-size:clamp(17px,1.35vw,24px)}
+.tag{position:absolute;z-index:3;left:51.5vw;right:2vw;top:42.6vw;margin:0;padding:0 5vw;font-size:clamp(18px,1.75vw,34px)}
+.hello{padding:5vw 12vw 9vw;text-align:center}.hello h2{font-size:6.6vw}.hello p{font-size:clamp(21px,1.85vw,34px);line-height:1.5;margin:3vw auto 0;max-width:36em}
+#place .ridge{top:43.15vw}
+#place h2{font-size:12vw;top:40.3vw}#place h2 br{display:none}
+#place .say{position:absolute;left:7vw;top:133.5vw;width:40vw;margin:0;padding:0;font-size:clamp(19px,1.65vw,31px);line-height:1.5}
+#place{padding-bottom:max(15vw,200px)}#place .fly{position:absolute;right:-3vw;bottom:-7.5vw;width:54vw;margin:0}
+#foot h2{position:absolute;color:var(--teal);font-size:6.7vw;line-height:1.02;padding:0;left:5vw;top:5.2vw}
+#foot ul{left:5.2vw;top:22.5vw;font-size:3.35vw;line-height:4.12vw}
+.train{padding:1vw 12vw 11vw;text-align:center}.train p:first-child{font-size:clamp(27px,3vw,56px);line-height:1.2;text-wrap:balance}.train p+p{margin-top:22px;font-size:clamp(20px,1.55vw,29px)}
+#stays h2{font-size:5.1vw;line-height:1.05;left:52.4vw;top:39vw}
+.guide{padding:8vw 5vw 0}
+.first{grid-template-columns:1.12fr 1fr;gap:6vw;align-items:center;margin:5.5vw 0 6vw}
+.arches{gap:18px}.arches img:first-child{height:min(37vw,540px)}.arches img:last-child{height:min(27vw,396px)}
+.first h3{font-size:clamp(38px,4vw,58px)}
+.entry{padding:30px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px}.entry h3{font-size:clamp(28px,2.3vw,34px);display:flex;align-items:baseline;gap:14px;grid-column:1/3}
+.entry .dots{display:block;flex:1;border-bottom:2.5px dotted #0b374666;transform:translateY(-5px)}.entry .where{margin:0;font:500 20px/1.3 Jost,sans-serif}.entry .about{margin:0}.to{margin:0;justify-content:flex-end}.to a{padding:0 0 6px}
+#sail{margin-top:26vw}#sail h2{position:absolute;margin:0;padding:0;left:0;right:0;text-align:center;top:88vw;font-size:5.9vw;line-height:1.1}
+.owners .in{padding:7vw 5vw 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:0 7vw}.owners h2{font-size:clamp(40px,4.6vw,66px)}.owners .what{margin-top:6px}
+footer .in{padding-inline:5vw;display:flex;flex-wrap:wrap;gap:6px 40px}footer p+p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body><main><h1>Affordable West Beach</h1><p>Website coming soon.</p></main></body>
+<body>
+
+<header class="scene" id="top">
+<picture><source media="(max-width:699px)" srcset="photos/open-m-820.webp" width="820" height="1597"><img class="back" src="photos/open-1700.webp" width="1700" height="2058" alt="Illustration of West Beach: a palm, the wharf, the mountains and a striped umbrella on the sand" fetchpriority="high"></picture>
+<h1 class="type"><span class="caps">Affordable</span> <span class="big"><i>WEST</i> <i>BEACH</i></span> <span class="caps">Santa Barbara</span></h1>
+<picture><source media="(max-width:699px)" srcset="photos/open-front-m-820.webp" width="820" height="593"><img class="front" src="photos/open-front-1400.webp" width="1400" height="590" alt="" loading="lazy"></picture>
+<p class="tag">Sand, harbor and pier in one walkable neighborhood, with the mountains behind.</p>
+<nav aria-label="Main"><a href="#place">West Beach</a><a href="#foot">On foot</a><a href="#stays">Places to stay</a></nav>
+</header>
+<main>
+<section class="hello"><h2>The California coast,<br class="d"> for the whole family</h2><p>We know how expensive it can be to visit the coast in California, especially for families. Hotel rooms don’t have kitchens and restaurants are expensive. Many of these short term rentals have full kitchens, and the ones marked below offer deep discounts midweek for Californian families. We pay our taxes and hope to continue providing affordable coastal access to the greatest town in California, our home, Santa Barbara.</p></section>
+<section class="scene" id="place">
+<picture><source media="(max-width:699px)" srcset="photos/air-m-820.webp" width="820" height="1583"><img class="back" src="photos/air-1700.webp" width="1700" height="2458" alt="Illustration of the coast from the air, with the palm-lined beach, the wharf, the mountains and pelicans" loading="lazy"></picture>
+<h2 class="type">Made for<br> visitors</h2>
+<picture><source media="(max-width:699px)" srcset="photos/air-front-m-820.webp" width="820" height="236"><img class="front ridge" src="photos/air-front-1400.webp" width="1400" height="302" alt="" loading="lazy"></picture>
+<div class="say"><p>West Beach is the stretch between Stearns Wharf and the harbor, a neighborhood of hotels, inns and small apartment buildings right behind the sand.</p><p>More than half of the places to stay along the city’s coast are here.</p></div>
+<img class="fly" src="photos/pelican-1100.webp" srcset="photos/pelican-760.webp 760w, photos/pelican-1100.webp 1100w" sizes="(min-width:700px) 54vw, 92vw" width="1100" height="646" alt="" loading="lazy">
+</section>
+<section id="foot">
+<div class="scene">
+<h2 class="type">Come by train.<br>Walk to all of it.</h2>
+<div class="scene">
+<picture><source media="(max-width:699px)" srcset="photos/path-m-820.webp" width="820" height="1384"><img class="back" src="photos/path-1700.webp" width="1700" height="2161" alt="Illustration of two people cycling a palm-lined beach path toward the harbor" loading="lazy"></picture>
+<ul class="type serif"><li>The beach</li><li>The Maritime Museum</li><li>The train station</li><li>Stearns Wharf</li><li>The Sea Center</li><li>The Funk Zone</li><li>The harbor</li><li>State Street</li><li>The beach path</li><li>East Beach</li><li>MOXI</li></ul>
+</div>
+</div>
+<div class="train"><p class="serif">The Pacific Surfliner stops at the edge of the neighborhood, so you can come for the weekend with no car.</p><p>Bring a bike if you like. The beach path runs the whole length of the sand.</p></div>
+</section>
+<section id="stays">
+<div class="scene">
+<picture><source media="(max-width:699px)" srcset="photos/arch-m-820.webp" width="820" height="1367"><img class="back" src="photos/arch-1700.webp" width="1700" height="2014" alt="Illustration of palms, sails and the Channel Islands seen through an arch with bougainvillea" loading="lazy"></picture>
+<h2 class="type">A kitchen,<br>and room for<br>the family</h2>
+<picture><source media="(max-width:699px)" srcset="photos/arch-front-m-820.webp" width="820" height="752"><img class="front" src="photos/arch-front-1400.webp" width="1400" height="857" alt="" loading="lazy"></picture>
+</div>
+<div class="guide">
+<header><p class="caps">Places to stay</p><p>Many of these rentals have full kitchens. Every link goes to the rental’s own website, where you can check dates and prices. An icon means the owner has confirmed it with us.</p></header>
+<article class="first"><div class="arches"><img src="photos/marlowe-garden.jpg" alt="The Marlowe&#x27;s white stucco front, green shutters and garden fountain" width="1200" height="801" loading="lazy"><img src="photos/marlowe-kitchen.jpg" alt="A white vintage kitchen with a gas range, a full-size sink and pans on the wall" width="1200" height="801" loading="lazy"></div><div><h3>The Marlowe Seaside Inn</h3><p class="where">Chapala St and W Yanonali St</p><p>Six vintage suites, each with a full kitchen and room for four. Two blocks from the beach and directly across from the train station. Pets are welcome in three of them.</p><ul class="ok"><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M9 25h30v3a11 11 0 0 1-11 11h-8A11 11 0 0 1 9 28z" fill="#cd4324"/><path d="M16 25h5v14h-1a11 11 0 0 1-4-1zM27 25h5v13a11 11 0 0 1-4 1h-1z" fill="#fef0d4"/><path d="M5 25h38v3H5z" fill="#0b3746"/><path d="M11 23a13 9 0 0 1 26 0z" fill="#e3b268"/><path d="M22 11h4v4h-4z" fill="#0b3746"/></svg>Full kitchen</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M11 13h26v25H11z" fill="#fef0d4"/><path d="M11 13h26v7H11z" fill="#cd4324"/><path d="M16 9h3v7h-3zM29 9h3v7h-3z" fill="#0b3746"/><path d="M16 32a8 8 0 0 1 16 0z" fill="#efaf3e"/><path d="M11 32h26v6H11z" fill="#14748a"/></svg>Midweek discounts</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M8 32l7-6h26l3 6z" fill="#cd4324"/><path d="M10 32h32v7H10z" fill="#fef0d4"/><path d="M17 17h13v22H17z" fill="#fff8e8"/><path d="M15 17l8.500-8 8.500 8z" fill="#cd4324"/><path d="M23 5h1.200v5H23z" fill="#0b3746"/><path d="M20.500 28v-5a3 3 0 0 1 6 0v5zM21 39v-5a2.500 2.500 0 0 1 5 0v5z" fill="#0b3746"/><path d="M34 35h3v4h-3z" fill="#0b3746"/></svg>Pays taxes</li></ul><a class="btn" href="https://themarlowesb.com/" rel="noopener">Visit their website</a></div></article>
+<article class="entry"><h3>Beach Bunny Cottage<span class="dots"></span><span class="where">W Yanonali St</span></h3><div class="about"><p>One cottage for up to four, about two blocks from the beach.</p></div><p class="to"><a href="https://www.beachbunnycottage.com" rel="noopener">Visit their website</a></p></article><article class="entry"><h3>Casa Yano<span class="dots"></span><span class="where">210 W Yanonali St</span></h3><div class="about"><p>Six suites, about two blocks from the beach. The ones shown on its site sleep four to six.</p></div><p class="to"><a href="https://www.casayano.com/" rel="noopener">Visit their website</a></p></article><article class="entry"><h3>Casago Santa Barbara<span class="dots"></span><span class="where">West Beach, near the harbor</span></h3><div class="about"><p>Two homes, each with two bedrooms and room for four.</p></div><p class="to"><a href="https://casago.com/rentals/1042546/" rel="noopener">Nautical Breeze</a><a href="https://casago.com/rentals/1042553/" rel="noopener">SEAbbatical by the Wharf</a></p></article><article class="entry"><h3>Haller Coastal Homes<span class="dots"></span><span class="where">In West Beach</span></h3><div class="about"><p>Six villas and Casa Playa, for four to seven people each.</p></div><p class="to"><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-1/" rel="noopener">Villa 1</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-2/" rel="noopener">Villa 2</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-3/" rel="noopener">Villa 3</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-4/" rel="noopener">Villa 4</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-5/" rel="noopener">Villa 5</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/west-beach-villa-6/" rel="noopener">Villa 6</a><a href="https://www.hallercoastalhomes.com/vacation-rentals/rental/casa-playa/" rel="noopener">Casa Playa</a></p></article><article class="entry"><h3>Paradise Retreats<span class="dots"></span><span class="where">Half a block from the beach</span></h3><div class="about"><p>Three two-bedroom homes, each for up to four.</p></div><p class="to"><a href="https://www.paradiseretreats.com/vacation-rentals/santa-barbara-coast/santa-barbara/the-cottage-at-west-beach" rel="noopener">The Cottage</a><a href="https://www.paradiseretreats.com/vacation-rentals/santa-barbara-coast/santa-barbara/the-hideaway-at-west-beach" rel="noopener">The Hideaway</a><a href="https://www.paradiseretreats.com/vacation-rentals/santa-barbara-coast/santa-barbara/the-lookout-at-west-beach" rel="noopener">The Lookout</a></p></article><article class="entry"><h3>Santa Barbara Luxury Beach Getaways<span class="dots"></span><span class="where">201 Bath St</span></h3><div class="about"><p>Twelve condos and studios in one building, for one to four people each.</p></div><p class="to"><a href="https://santabarbarabeachgetaways.com/" rel="noopener">Visit their website</a></p></article><article class="entry"><h3>Vacation Rentals of Santa Barbara<span class="dots"></span><span class="where">Near West Beach and the harbor</span></h3><div class="about"><p>Two two-bedroom condos, each for up to four.</p></div><p class="to"><a href="https://vacationrentalsofsantabarbara.com/all-properties/west-beach-haven/" rel="noopener">West Beach Haven</a><a href="https://vacationrentalsofsantabarbara.com/all-properties/west-beach-vista/" rel="noopener">West Beach Vista</a></p></article>
+</div>
+</section>
+<section class="scene" id="sail">
+<picture><source media="(max-width:699px)" srcset="photos/sail-m-820.webp" width="820" height="1038"><img class="back" src="photos/sail-1700.webp" width="1700" height="1871" alt="Illustration of a wooden sailboat off Santa Barbara, with palms and mountains behind" loading="lazy"></picture>
+<picture><source media="(max-width:699px)" srcset="photos/mast-m-820.webp" width="820" height="161"><img class="mast" src="photos/mast-1700.webp" width="1700" height="290" alt="" loading="lazy"></picture>
+<h2>This site is operated<br class="m"> by <br class="d">West Beach<br class="m"> rental owners.</h2>
+</section>
+<section class="owners"><div class="in"><div><h2>Own a place in West Beach?</h2><p>Join West Beach Hosts, or confirm the icons for your listing. Each one goes on once you confirm it’s true of every unit.</p><a class="btn" href="owners.html">For West Beach owners</a><p>To change your listing or have it taken off, email <a href="mailto:themarlowesb@gmail.com?subject=Affordable%20West%20Beach">themarlowesb@gmail.com</a>.</p></div>
+<ul class="what"><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M9 25h30v3a11 11 0 0 1-11 11h-8A11 11 0 0 1 9 28z" fill="#cd4324"/><path d="M16 25h5v14h-1a11 11 0 0 1-4-1zM27 25h5v13a11 11 0 0 1-4 1h-1z" fill="#fef0d4"/><path d="M5 25h38v3H5z" fill="#0b3746"/><path d="M11 23a13 9 0 0 1 26 0z" fill="#e3b268"/><path d="M22 11h4v4h-4z" fill="#0b3746"/></svg>It has a full kitchen guests can cook in.</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M11 13h26v25H11z" fill="#fef0d4"/><path d="M11 13h26v7H11z" fill="#cd4324"/><path d="M16 9h3v7h-3zM29 9h3v7h-3z" fill="#0b3746"/><path d="M16 32a8 8 0 0 1 16 0z" fill="#efaf3e"/><path d="M11 32h26v6H11z" fill="#14748a"/></svg>Californian families get a real discount midweek.</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ecbd6"/><path d="M8 32l7-6h26l3 6z" fill="#cd4324"/><path d="M10 32h32v7H10z" fill="#fef0d4"/><path d="M17 17h13v22H17z" fill="#fff8e8"/><path d="M15 17l8.500-8 8.500 8z" fill="#cd4324"/><path d="M23 5h1.200v5H23z" fill="#0b3746"/><path d="M20.500 28v-5a3 3 0 0 1 6 0v5zM21 39v-5a2.500 2.500 0 0 1 5 0v5z" fill="#0b3746"/><path d="M34 35h3v4h-3z" fill="#0b3746"/></svg>You pay the City’s hotel tax on every stay.</li></ul></div></section>
+</main>
+<footer><div class="in"><p>Each rental sets its own prices and takes its own bookings.</p><p>The count of places to stay is the City of Santa Barbara’s, from 2017.</p><p>Illustrations made for this site with ChatGPT. Photos: The Marlowe Seaside Inn.</p></div></footer>
+</body>
 </html>

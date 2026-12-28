@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For West Beach owners</title>
+<meta name="description" content="Join West Beach Hosts, or confirm the icons on your West Beach rental’s listing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Rufina:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fef0d4;--teal:#0b3746;--deep:#0c445c;--coral:#bf381d;--line:#0b374640}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--teal);font:400 20px/1.6 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Rufina,"Bodoni 72","Playfair Display",Georgia,serif}
+h1,h2,h3{font-weight:700;line-height:1;margin:0}
+h2{letter-spacing:-.012em}
+p{margin:0;text-wrap:pretty}img,svg,picture{display:block}figure{margin:0}
+a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:1.5px;text-underline-offset:6px}a:hover{color:var(--coral)}
+a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.caps{font:500 15px/1.4 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.draft{background:var(--teal);color:var(--cream);text-align:center;padding:9px 16px;font-size:16px;line-height:1.4}
+.btn{display:inline-block;padding:15px 34px 16px;background:var(--teal);color:var(--cream);font:500 19px/1.3 Jost,sans-serif;text-decoration:none;border:0;border-radius:0;cursor:pointer}.btn:hover{background:var(--coral);color:#fff}
+/* a scene: the art runs edge to edge, the type sits in it, and the cutouts pass in front of the type */
+.scene{position:relative}.scene .back,.scene .front{width:100%;height:auto}.scene .front{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.type{position:absolute;z-index:1;white-space:nowrap}.scene .ridge{top:57.6vw}
+
+/* phone */
+.d{display:none}
+h1{text-align:center}h1 span,h1 i{display:block;font-style:normal}
+h1 .caps{font-size:3.9vw;letter-spacing:.34em;margin-right:-.34em}
+h1 .big{font-size:21.4vw;line-height:.93;letter-spacing:.005em;margin:2.4vw 0 3.2vw}
+#top .type{left:23vw;right:2vw;top:14vw}
+nav a{white-space:nowrap;text-decoration:none;display:inline-block;padding:9px 0}nav a:hover{text-decoration:underline}
+#top nav{display:flex;justify-content:center;gap:24px;font-size:18px;margin-top:22px}
+.tag{font-size:25px;line-height:1.28;text-align:center;padding:0 9vw;margin-top:3vw;text-wrap:balance}
+.hello{padding:88px 6vw 76px}.hello h2{font-size:11.4vw;line-height:1.02;text-wrap:balance}.hello p{font-size:22px;line-height:1.52;margin-top:26px}
+#place{background:var(--deep);color:var(--cream)}
+#place h2{font-size:18.4vw;line-height:.94;color:var(--teal);left:0;right:0;top:32vw;text-align:center}
+#place .say{padding:0 7vw;margin-top:-23vw;position:relative;z-index:3}
+.say p+p{margin-top:16px}
+.fly{position:relative;z-index:4;pointer-events:none}
+#place .fly{width:92vw;height:auto;margin:14px 0 0 6vw}
+#foot{background:var(--deep)}
+#foot h2{position:static;color:var(--cream);font-size:11.6vw;line-height:1.04;padding:8vw 7vw 9vw}
+#foot ul{list-style:none;margin:0;padding:0;left:6vw;top:7vw;font-size:5.8vw;line-height:7.35vw;font-weight:700;letter-spacing:-.005em}
+.train{padding:10px 7vw 92px;background:var(--cream)}.train p:first-child{font-size:27px;line-height:1.24;font-weight:700}.train p+p{margin-top:16px}
+#stays h2{font-size:9.9vw;line-height:1.05;left:28.5vw;top:57vw}
+.guide{padding:84px 6vw 0;max-width:1180px;margin:auto}
+.guide header{text-align:center;max-width:720px;margin:auto}.guide header .caps{font-size:17px}.guide header p+p{margin-top:16px}
+.first{display:grid;gap:34px;margin:60px 0 64px}
+.arches{display:grid;grid-template-columns:1.32fr 1fr;gap:14px;align-items:end}
+.arches img{width:100%;height:112vw;max-height:none;object-fit:cover;border-radius:50vw 50vw 0 0}.arches img:first-child{height:84vw;object-position:62% 50%}.arches img:last-child{height:62vw;object-position:44% 50%}
+.first h3{font-size:39px;line-height:1.04}.where{color:var(--coral);font-weight:500}.first .where{margin-top:10px}.first p:not(.where){margin-top:14px}.first .btn{margin-top:28px}
+.ok{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:16px 26px;font-weight:500}.ok li{display:flex;align-items:center;gap:10px;white-space:nowrap}.ok svg{width:42px;height:42px;flex:none}
+.entry{padding:26px 0 24px;border-top:1px solid var(--line)}.entry h3{font-size:28px;line-height:1.1}.entry .dots{display:none}.entry .where{display:block;margin-top:7px;font:500 20px/1.4 Jost,sans-serif}.entry .about{margin-top:8px}
+.to{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px;font-weight:500}.to a{padding:8px 0}
+#sail{background:var(--deep);color:var(--cream);margin-top:52vw}
+#sail .mast{position:absolute;left:0;bottom:100%;width:100%;height:auto}
+#sail h2{font-size:8.7vw;line-height:1.08;position:relative;z-index:3;padding:0 7vw;margin-top:-24vw}
+.owners{background:var(--deep);color:var(--cream)}.owners,footer,#foot{margin-top:-1px}.owners{position:relative}.owners .in{padding:96px 7vw 72px;max-width:1180px;margin:auto}
+.owners h2{font-size:9.4vw;line-height:1.05}.owners p{margin-top:20px;max-width:32em}.owners .btn{background:var(--cream);color:var(--teal);margin-top:30px}.owners .btn:hover{background:var(--coral);color:#fff}.owners a:not(.btn){color:var(--cream)}
+.what{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:22px}.what li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;align-items:center;line-height:1.4}.what svg{width:54px;height:54px}
+footer{background:var(--deep);color:var(--cream);font-size:17px}footer .in{padding:30px 7vw 44px;max-width:1180px;margin:auto;border-top:1px solid #fef0d440}footer p+p{margin-top:8px}footer a:hover{color:var(--cream)}
+
+@media(min-width:700px){
+.d{display:inline}.m{display:none}
+body{font-size:21px}
+h1 .caps{font-size:1.85vw}h1 .big{font-size:12.7vw;line-height:.9;margin:1.5vw 0 1.9vw}
+#top .type{left:51.5vw;right:2vw;top:9.8vw}
+#top nav{position:absolute;z-index:3;right:4vw;top:1.6vw;margin:0;gap:2.6vw;font-size:clamp(17px,1.35vw,24px)}
+.tag{position:absolute;z-index:3;left:51.5vw;right:2vw;top:42.6vw;margin:0;padding:0 5vw;font-size:clamp(18px,1.75vw,34px)}
+.hello{padding:5vw 12vw 9vw;text-align:center}.hello h2{font-size:6.6vw}.hello p{font-size:clamp(21px,1.85vw,34px);line-height:1.5;margin:3vw auto 0;max-width:36em}
+#place .ridge{top:43.15vw}
+#place h2{font-size:12vw;top:40.3vw}#place h2 br{display:none}
+#place .say{position:absolute;left:7vw;top:133.5vw;width:40vw;margin:0;padding:0;font-size:clamp(19px,1.65vw,31px);line-height:1.5}
+#place{padding-bottom:max(15vw,200px)}#place .fly{position:absolute;right:-3vw;bottom:-7.5vw;width:54vw;margin:0}
+#foot h2{position:absolute;color:var(--teal);font-size:6.7vw;line-height:1.02;padding:0;left:5vw;top:5.2vw}
+#foot ul{left:5.2vw;top:22.5vw;font-size:3.35vw;line-height:4.12vw}
+.train{padding:1vw 12vw 11vw;text-align:center}.train p:first-child{font-size:clamp(27px,3vw,56px);line-height:1.2;text-wrap:balance}.train p+p{margin-top:22px;font-size:clamp(20px,1.55vw,29px)}
+#stays h2{font-size:5.1vw;line-height:1.05;left:52.4vw;top:39vw}
+.guide{padding:8vw 5vw 0}
+.first{grid-template-columns:1.12fr 1fr;gap:6vw;align-items:center;margin:5.5vw 0 6vw}
+.arches{gap:18px}.arches img:first-child{height:min(37vw,540px)}.arches img:last-child{height:min(27vw,396px)}
+.first h3{font-size:clamp(38px,4vw,58px)}
+.entry{padding:30px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px}.entry h3{font-size:clamp(28px,2.3vw,34px);display:flex;align-items:baseline;gap:14px;grid-column:1/3}
+.entry .dots{display:block;flex:1;border-bottom:2.5px dotted #0b374666;transform:translateY(-5px)}.entry .where{margin:0;font:500 20px/1.3 Jost,sans-serif}.entry .about{margin:0}.to{margin:0;justify-content:flex-end}.to a{padding:0 0 6px}
+#sail{margin-top:26vw}#sail h2{position:absolute;margin:0;padding:0;left:0;right:0;text-align:center;top:88vw;font-size:5.9vw;line-height:1.1}
+.owners .in{padding:7vw 5vw 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:0 7vw}.owners h2{font-size:clamp(40px,4.6vw,66px)}.owners .what{margin-top:6px}
+footer .in{padding-inline:5vw;display:flex;flex-wrap:wrap;gap:6px 40px}footer p+p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+.top{background:var(--deep);color:var(--cream);position:relative}.top>div{max-width:760px;margin:auto;padding:18px 7vw 46vw}.top nav a{padding:9px 0}.top h1{font-size:clamp(46px,6.4vw,92px);line-height:1;text-align:left;margin:clamp(34px,5vw,76px) 0 28px;letter-spacing:-.012em}.top p{margin-top:18px}.top a:hover{color:var(--cream)}
+.top img{position:absolute;right:-4vw;bottom:-9vw;width:84vw;height:auto}
+@media(min-width:700px){.top>div{padding:26px 5vw 240px}.top img{width:min(44vw,520px);right:max(1vw,calc(50vw - 600px));bottom:-90px}}
+.sheet{max-width:760px;margin:auto;padding:clamp(84px,10vw,130px) max(5vw,20px) clamp(76px,9vw,140px)}
+fieldset{border:0;margin:0 0 56px;padding:0}legend{font:700 clamp(28px,3vw,38px)/1.15 Rufina,Georgia,serif;padding:0;margin-bottom:20px}
+legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
+.q{margin-bottom:26px}.q>label,.q>b,#ready>label{display:block;font-weight:500;margin-bottom:8px}fieldset>p{margin-bottom:24px}
+.sheet input:not([type=radio],[type=checkbox]),.sheet textarea{width:100%;font:inherit;color:var(--teal);background:#fffaf0;border:1px solid #5b7a83;border-radius:0;padding:11px 14px;min-height:50px}
+#f-units{max-width:9em}.sheet textarea{resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:4px 28px}.opts:not(.tall) label{white-space:nowrap}.opts.tall{display:grid}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.opts input{width:21px;height:21px;margin:0;flex:none;accent-color:var(--teal)}
+.sheet :is(input,textarea,button):focus-visible,#ready-open:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.sheet [aria-invalid=true]{border-color:var(--coral);outline:2px solid var(--coral)}
+.err{color:var(--coral);border:1.5px solid var(--coral);padding:14px 18px;margin-bottom:32px;font-weight:500}
+.how{border-block:1px solid var(--line);padding:20px 0;margin-bottom:26px;overflow-wrap:anywhere}.how b,#ready b{font-weight:500}
+.btn{font:500 19px Jost,sans-serif}.quiet{background:var(--sea)}
+#ready{margin-top:56px;padding-top:44px;border-top:1px solid var(--line);outline:0;display:grid;gap:18px}#ready h2{font-size:clamp(30px,3.4vw,42px)}#ready>label{margin:8px 0 -8px}#ready-said{margin-left:10px}
+</style>
+</head>
+<body>
+
+<header class="top"><div><nav aria-label="Main"><a href="index.html">Affordable West Beach</a></nav>
+<h1>For West Beach owners</h1>
+<p>West Beach Hosts is a group of West Beach rental owners and operators asking the California Coastal Commission to remove the one-per-owner and one-per-lot limits in West Beach.</p>
+<p>It’s free to join, with no dues. We’ll send you updates on the Commission’s review, and we’ll name your business in a letter only if you say yes below. Questions? Email Sean at <a href="mailto:themarlowesb@gmail.com">themarlowesb@gmail.com</a>.</p></div><img src="photos/pelican-1100.webp" srcset="photos/pelican-760.webp 760w, photos/pelican-1100.webp 1100w" sizes="(min-width:700px) 44vw, 84vw" width="1100" height="646" alt=""></header>
+<main class="sheet">
+<form id="join" novalidate>
+<p class="err" id="join-err" role="alert" tabindex="-1" hidden></p>
+<fieldset><legend>About you</legend>
+<div class="q"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+<div class="q"><label for="f-biz">Business name <span>if any</span></label><input id="f-biz" name="biz" autocomplete="organization"></div>
+<div class="q" role="radiogroup" aria-labelledby="l-role"><b id="l-role">You are</b><div class="opts">
+<label><input type="radio" id="f-o1" name="role" value="Owner" required> Owner</label><label><input type="radio" id="f-o2" name="role" value="Rental manager"> Rental manager</label><label><input type="radio" id="f-o3" name="role" value="Inn operator"> Inn operator</label><label><input type="radio" id="f-o4" name="role" value="Other"> Other</label></div></div>
+<div class="q"><label for="f-units">How many short-term rental units do you own or manage in West Beach?</label><input id="f-units" name="units" type="number" inputmode="numeric" min="0" step="1" required></div>
+<div class="q"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div class="q"><label for="f-phone">Phone <span>optional</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+</fieldset>
+<fieldset><legend>Letters to the Coastal Commission</legend>
+<div class="q" role="radiogroup" aria-labelledby="l-list"><b id="l-list">May we list your business as a member of West Beach Hosts in letters to the Coastal Commission?</b><div class="opts">
+<label><input type="radio" id="f-o5" name="list" value="Yes" required> Yes</label><label><input type="radio" id="f-o6" name="list" value="No"> No</label></div></div>
+<div class="q" role="radiogroup" aria-labelledby="l-sign"><b id="l-sign">Will you sign the West Beach Hosts letter to Commission staff?</b><div class="opts">
+<label><input type="radio" id="f-o7" name="sign" value="Yes" required> Yes</label><label><input type="radio" id="f-o8" name="sign" value="No"> No</label><label><input type="radio" id="f-o9" name="sign" value="Send it to me first"> Send it to me first</label></div></div>
+</fieldset>
+<fieldset id="icons"><legend>Icons for your listing <span>optional</span></legend>
+<p>West Beach rentals are already listed on this site. An icon goes on yours once you tick it here, and only if it’s true of every unit you have on the site.</p>
+<div class="q"><label for="f-rental">Your rental and its website</label><textarea id="f-rental" name="rental" rows="2"></textarea></div>
+<div class="q" role="group" aria-labelledby="l-true"><b id="l-true">Tick what is true of every unit</b><div class="opts tall">
+<label><input type="checkbox" id="f-o10" name="kitchen" value="Every unit has a full kitchen."> Every unit has a full kitchen.</label>
+<label><input type="checkbox" id="f-o11" name="midweek" value="Every unit has a midweek discount for Californian families."> Every unit has a midweek discount for Californian families.</label>
+<label><input type="checkbox" id="f-o12" name="tax" value="The City’s hotel tax (TOT) is paid for every unit."> The City’s hotel tax (TOT) is paid for every unit.</label></div></div>
+<div class="q"><label for="f-by">Name of the owner confirming this</label><input id="f-by" name="by"></div>
+</fieldset>
+<fieldset><legend>Anything else</legend>
+<div class="q"><label for="f-note">Anything you want us to know <span>optional</span></label><textarea id="f-note" name="note" rows="4"></textarea></div>
+</fieldset>
+<p class="how"><b>This page doesn’t send anything.</b> The button puts your answers in an email to themarlowesb@gmail.com. It reaches us when you send it from your own mail app.</p>
+<button class="btn" type="submit">Write my email</button>
+</form>
+<section id="ready" tabindex="-1" aria-labelledby="ready-h" hidden>
+<h2 id="ready-h">Your email is written, not sent</h2>
+<p id="ready-how"></p>
+<p><a class="btn" id="ready-open" href="#ready">Open it in my mail app</a></p>
+<p>No mail app, or nothing opened? Copy your answers and email them to <b>themarlowesb@gmail.com</b>.</p>
+<label for="ready-text">Your answers</label>
+<textarea id="ready-text" rows="14" readonly></textarea>
+<p><button class="btn quiet" type="button" id="ready-copy">Copy my answers</button> <span id="ready-said" role="status"></span></p>
+</section>
+<script>
+(function(){
+  var TO='themarlowesb@gmail.com', MAX=1900; // some mail apps cut longer links
+  var $=function(i){return document.getElementById(i)}, f=$('join'), err=$('join-err');
+  var val=function(n){var e=f.elements[n];return String(e&&e.value||'').trim()};
+  function problems(){
+    var p=[], need=function(bad,el,msg){if(bad)p.push([el,msg])}, el=function(n){var e=f.elements[n];return e.tagName?e:e[0]};
+    need(!val('name'),el('name'),'your name');
+    need(!val('role'),el('role'),'whether you’re an owner, manager or operator');
+    need(!/^\d+$/.test(val('units')),el('units'),'how many units you have, as a whole number');
+    need(!val('email')||!el('email').checkValidity(),el('email'),'an email address we can write to');
+    need(!val('list'),el('list'),'whether we may list your business');
+    need(!val('sign'),el('sign'),'whether you’ll sign the letter');
+    if(ticks().length){need(!val('rental'),el('rental'),'which rental the icons are for');need(!val('by'),el('by'),'the name of the owner confirming the icons')}
+    return p;
+  }
+  function ticks(){return ['kitchen','midweek','tax'].filter(function(n){return f.elements[n].checked}).map(function(n){return f.elements[n].value})}
+  function letter(){
+    var L=['Hi Sean,','','I’d like to join West Beach Hosts. Here are my answers.',''], add=function(q,a){if(a)L.push(q+': '+a)};
+    add('Name',val('name'));add('Business',val('biz'));add('I am',val('role'));add('West Beach units I own or manage',val('units'));add('Email',val('email'));add('Phone',val('phone'));
+    L.push('');add('List my business as a member in letters to the Coastal Commission',val('list'));add('Sign the letter to Commission staff',val('sign'));
+    var t=ticks();
+    if(t.length||val('rental')){L.push('','For my listing on affordablewestbeach.com');add('Rental',val('rental'));t.forEach(function(x){L.push('- '+x)});add('Confirmed by',val('by'))}
+    if(val('note'))L.push('','Anything else: '+val('note'));
+    return L.join('\n');
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    Array.prototype.forEach.call(f.elements,function(e){e.removeAttribute('aria-invalid')});
+    var p=problems();
+    if(p.length){
+      p.forEach(function(x){x[0].setAttribute('aria-invalid','true')});
+      err.textContent='Please add '+p.map(function(x){return x[1]}).join('; ')+'.';err.hidden=false;$('ready').hidden=true;p[0][0].focus();return;
+    }
+    err.hidden=true;
+    var body=letter(), url='mailto:'+TO+'?subject='+encodeURIComponent('Join West Beach Hosts: '+val('name'))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n')), fits=url.length<=MAX;
+    $('ready-text').value=body;$('ready-said').textContent='';
+    $('ready-open').parentNode.hidden=!fits;$('ready-open').href=fits?url:'#ready';
+    $('ready-how').textContent=fits?'Open it, check your answers, then press Send there. You’re on the list once we get it.':'Your answers are too long for some mail apps to open, so please copy them into an email.';
+    $('ready').hidden=false;$('ready').focus();
+  });
+  f.addEventListener('input',function(){$('ready').hidden=true}); // edited answers need a fresh email
+  $('ready-copy').addEventListener('click',function(){
+    var t=$('ready-text'), said=$('ready-said'), ok=function(){said.textContent='Copied. Paste it into an email to '+TO+'.'},
+        hand=function(){t.focus();t.select();var d=false;try{d=document.execCommand('copy')}catch(e){}d?ok():said.textContent='Your answers are selected. Copy them from there.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,hand);else hand();
+  });
+})();
+</script>
+
+</main>
+<footer><div class="in"><p><a href="index.html">Back to Affordable West Beach</a></p></div></footer>
+</body>
+</html>
