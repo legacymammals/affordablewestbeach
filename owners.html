@@ -135,7 +135,7 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 <label><input type="checkbox" id="f-midweek" name="midweek" value="Yes"> Every unit has a midweek discount for Californian families.</label>
 <label><input type="checkbox" id="f-tax" name="tax" value="Yes"> The City’s hotel tax is paid for every unit.</label></div></div>
 </fieldset>
-<fieldset><legend>How to reach you</legend>
+<fieldset id="offer"><legend>California resident midweek offer <span>(optional)</span></legend><p>Send details of an active offer for us to review and add next to your rental. You control your rates, dates, eligibility and availability. Submitting does not publish a code automatically.</p><div class="q"><label for="f-offer-discount">Discount or special rate</label><input id="f-offer-discount" name="offerDiscount" placeholder="e.g. 25% off accommodation"></div><div class="q"><label for="f-offer-code">Public coupon code</label><input id="f-offer-code" name="offerCode" autocapitalize="characters" placeholder="Code to use when booking"></div><div class="q"><label for="f-offer-dates">Eligible check-in and check-out dates</label><textarea id="f-offer-dates" name="offerDates" rows="3" placeholder="e.g. January 11–13, 2027 (Monday–Wednesday), 2 nights"></textarea></div><div class="q"><label for="f-offer-units">Eligible rentals / suites and stay length</label><input id="f-offer-units" name="offerUnits" placeholder="e.g. Cottage only, exactly 2 nights"></div><div class="q"><label for="f-offer-expiration">Book by date</label><input id="f-offer-expiration" name="offerExpiration" type="date"></div><div class="q"><label for="f-offer-link">Direct booking link</label><input id="f-offer-link" name="offerLink" type="url" inputmode="url" autocapitalize="none" placeholder="https://..."></div><div class="q"><label for="f-offer-terms">Terms, residency eligibility, and limits</label><textarea id="f-offer-terms" name="offerTerms" rows="4" placeholder="California residents only; which nights and fees qualify; blackout dates or use limit; whether other offers can be combined."></textarea><p class="hint">Only provide codes you own and authorize for public use. Tell us if an offer changes or sells out.</p></div></fieldset><fieldset><legend>How to reach you</legend>
 <div class="q"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div class="q"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-email" required><p class="hint" id="h-email">We’ll email you about your listing and about Affordable West Beach Org, our group of rental owners.</p></div>
 </fieldset>
@@ -162,7 +162,7 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
   var TO='themarlowesb@gmail.com', KEY='911767e1-bb67-478d-a5ac-1354829bff78'; // the form's public ID, not a secret
   var $=function(i){return document.getElementById(i)}, f=$('join'), err=$('join-err');
   var val=function(n){return f.elements[n].value.trim()}, tick=function(n){return f.elements[n].checked?'Yes':'Not ticked'};
-  function problems(){
+  var requestedRental=new URLSearchParams(window.location.search).get('rental'); if(requestedRental)f.elements.rental.value=requestedRental.slice(0,200); function problems(){
     var p=[], need=function(bad,n,msg){if(bad)p.push([f.elements[n],msg])};
     need(!val('rental'),'rental','the name of the rental');
     need(!/^\S+\.\S{2,}$/.test(val('site')),'site','the link to its website');
@@ -171,12 +171,12 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
     need(!/\d/.test(val('sleeps')),'sleeps','how many guests each unit sleeps');
     need(!val('name'),'name','your name');
     need(!val('email')||!f.elements.email.checkValidity(),'email','an email address we can write to');
-    return p;
+    if(['offerDiscount','offerCode','offerDates','offerUnits','offerExpiration','offerLink','offerTerms'].some(function(n){return !!val(n)})){need(!val('offerDiscount'),'offerDiscount','the discount or rate');need(!val('offerCode'),'offerCode','the public coupon code');need(!val('offerDates'),'offerDates','eligible stay dates');need(!val('offerUnits'),'offerUnits','eligible units and stay length');need(!val('offerExpiration'),'offerExpiration','the book-by date');need(!/^https:\/\//i.test(val('offerLink'))||!f.elements.offerLink.checkValidity(),'offerLink','a direct HTTPS booking link');need(!val('offerTerms'),'offerTerms','the offer’s eligibility and terms')} return p;
   }
   function answers(){
     return [['Rental',val('rental')],['Website',val('site')],['Street or area',val('where')],['Units',val('units')],['Guests per unit',val('sleeps')],
       ['Full kitchen in every unit',tick('kitchen')],['Midweek discount for Californian families, every unit',tick('midweek')],['Hotel tax paid for every unit',tick('tax')],
-      ['Name',val('name')],['Email',val('email')]];
+      ['Name',val('name')],['Email',val('email')],['Offer discount or rate',val('offerDiscount')],['Public coupon code',val('offerCode')],['Offer dates',val('offerDates')],['Eligible units and stay length',val('offerUnits')],['Book by',val('offerExpiration')],['Direct booking link',val('offerLink')],['Offer terms',val('offerTerms')]];
   }
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
