@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>List your West Beach rental</title>
-<meta name="description" content="Add your West Beach rental to Affordable West Beach, or confirm the icons on your listing.">
+<title>For West Beach rental owners | Affordable West Beach</title>
+<meta name="description" content="Join Affordable West Beach Org, or list your West Beach rental. Listing and midweek discounts are optional.">
 <link rel="canonical" href="https://affordablewestbeach.com/owners.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Rufina:wght@700&display=swap">
@@ -59,7 +59,7 @@ nav a{white-space:nowrap;text-decoration:none;display:inline-block;padding:9px 0
 .to{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px;font-weight:500}.to a{padding:8px 0}
 #sail{background:var(--deep);color:var(--cream);margin-top:52vw}
 #sail .mast{position:absolute;left:0;bottom:100%;width:100%;height:auto}
-#sail h2{font-size:8.7vw;line-height:1.08;position:relative;z-index:3;padding:0 7vw;margin-top:-24vw}
+#sail h2{font-size:7.6vw;line-height:1.14;text-wrap:balance;position:relative;z-index:3;padding:0 7vw;margin-top:-24vw}
 .owners{background:var(--deep);color:var(--cream)}.owners,footer,#foot{margin-top:-1px}.owners{position:relative}.owners .in{padding:96px 7vw 72px;max-width:1180px;margin:auto}
 .owners h2{font-size:9.4vw;line-height:1.05}.owners p{margin-top:20px;max-width:32em}.owners .btn{background:var(--cream);color:var(--teal);margin-top:30px}.owners .btn:hover{background:var(--coral);color:#fff}.owners a:not(.btn){color:var(--cream)}
 .what{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:22px}.what li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;align-items:center;line-height:1.4}.what svg{width:54px;height:54px}
@@ -87,7 +87,7 @@ h1 .caps{font-size:1.85vw}h1 .big{font-size:12.7vw;line-height:.9;margin:1.5vw 0
 .first h3{font-size:clamp(38px,4vw,58px)}
 .entry{padding:30px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px}.entry h3{font-size:clamp(28px,2.3vw,34px);display:flex;align-items:baseline;gap:14px;grid-column:1/3}
 .entry .dots{display:block;flex:1;border-bottom:2.5px dotted #0b374666;transform:translateY(-5px)}.entry .where{margin:0;font:500 20px/1.3 Jost,sans-serif}.entry .about{margin:0}.to{margin:0;justify-content:flex-end}.to a{padding:0 0 6px}
-#sail{margin-top:26vw}#sail h2{position:absolute;margin:0;padding:0;left:0;right:0;text-align:center;top:88vw;font-size:5.9vw;line-height:1.1}
+#sail{margin-top:26vw}#sail h2{position:absolute;margin:0;padding:0;left:11vw;right:11vw;text-align:center;top:86vw;font-size:4.1vw;line-height:1.16}
 .owners .in{padding:7vw 5vw 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:0 7vw}.owners h2{font-size:clamp(40px,4.6vw,66px)}.owners .what{margin-top:6px}
 footer .in{padding-inline:5vw;display:flex;flex-wrap:wrap;gap:6px 40px}footer p+p{margin:0}
 }
@@ -116,12 +116,18 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 <body>
 
 <header class="top"><div><nav aria-label="Main"><a href="index.html">Affordable West Beach</a></nav>
-<h1>List your West Beach rental</h1>
-<p>Add your rental to Affordable West Beach, or confirm the icons for one that’s already listed.</p>
+<h1>For West Beach rental owners</h1>
+<p>If you own or run a short-term rental in West Beach, we’d love you to join Affordable West Beach Org. Listing your rental and offering a midweek discount are both optional.</p>
 <p>To change a listing or have it taken off, email <a href="mailto:themarlowesb@gmail.com?subject=Affordable%20West%20Beach">themarlowesb@gmail.com</a>.</p></div><img src="photos/pelican-1100.webp" srcset="photos/pelican-760.webp 760w, photos/pelican-1100.webp 1100w" sizes="(min-width:700px) 44vw, 84vw" width="1100" height="646" alt=""></header>
 <main class="sheet">
 <form id="join" novalidate>
 <p class="err" id="join-err" role="alert" tabindex="-1" hidden></p>
+<fieldset><legend>What would you like to do?</legend>
+<div class="q" role="group" aria-label="What would you like to do? Tick one or both"><b>Tick one or both</b><div class="opts tall">
+<label><input type="checkbox" id="f-member" name="member" value="Yes"> Join Affordable West Beach Org. It’s free.</label>
+<label><input type="checkbox" id="f-listing" name="listing" value="Yes" aria-controls="listing"> List a rental, or update one that’s already listed.</label></div></div>
+</fieldset>
+<div id="listing" hidden>
 <fieldset><legend>Your rental</legend>
 <div class="q"><label for="f-rental">Name of the rental</label><input id="f-rental" name="rental" required></div>
 <div class="q"><label for="f-site">Link to its website</label><input id="f-site" name="site" inputmode="url" autocapitalize="none" autocomplete="url" required></div>
@@ -135,22 +141,25 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
 <label><input type="checkbox" id="f-midweek" name="midweek" value="Yes"> Every unit has a midweek discount for Californian families.</label>
 <label><input type="checkbox" id="f-tax" name="tax" value="Yes"> The City’s hotel tax is paid for every unit.</label></div></div>
 </fieldset>
-<fieldset id="offer"><legend>California resident midweek offer <span>(optional)</span></legend><p>Send details of an active offer for us to review and add next to your rental. You control your rates, dates, eligibility and availability. Submitting does not publish a code automatically.</p><div class="q"><label for="f-offer-discount">Discount or special rate</label><input id="f-offer-discount" name="offerDiscount" placeholder="e.g. 25% off accommodation"></div><div class="q"><label for="f-offer-code">Public coupon code</label><input id="f-offer-code" name="offerCode" autocapitalize="characters" placeholder="Code to use when booking"></div><div class="q"><label for="f-offer-dates">Eligible check-in and check-out dates</label><textarea id="f-offer-dates" name="offerDates" rows="3" placeholder="e.g. January 11–13, 2027 (Monday–Wednesday), 2 nights"></textarea></div><div class="q"><label for="f-offer-units">Eligible rentals / suites and stay length</label><input id="f-offer-units" name="offerUnits" placeholder="e.g. Cottage only, exactly 2 nights"></div><div class="q"><label for="f-offer-expiration">Book by date</label><input id="f-offer-expiration" name="offerExpiration" type="date"></div><div class="q"><label for="f-offer-link">Direct booking link</label><input id="f-offer-link" name="offerLink" type="url" inputmode="url" autocapitalize="none" placeholder="https://..."></div><div class="q"><label for="f-offer-terms">Terms, residency eligibility, and limits</label><textarea id="f-offer-terms" name="offerTerms" rows="4" placeholder="California residents only; which nights and fees qualify; blackout dates or use limit; whether other offers can be combined."></textarea><p class="hint">Only provide codes you own and authorize for public use. Tell us if an offer changes or sells out.</p></div></fieldset><fieldset><legend>How to reach you</legend>
+<fieldset id="offer"><legend>California resident midweek offer <span>(optional)</span></legend><p>Send details of an active offer for us to review and add next to your rental. You control your rates, dates, eligibility and availability. Submitting does not publish a code automatically.</p><div class="q"><label for="f-offer-discount">Discount or special rate</label><input id="f-offer-discount" name="offerDiscount" placeholder="e.g. 25% off accommodation"></div><div class="q"><label for="f-offer-code">Public coupon code</label><input id="f-offer-code" name="offerCode" autocapitalize="characters" placeholder="Code to use when booking"></div><div class="q"><label for="f-offer-dates">Eligible check-in and check-out dates</label><textarea id="f-offer-dates" name="offerDates" rows="3" placeholder="e.g. January 11–13, 2027 (Monday–Wednesday), 2 nights"></textarea></div><div class="q"><label for="f-offer-units">Eligible rentals / suites and stay length</label><input id="f-offer-units" name="offerUnits" placeholder="e.g. Cottage only, exactly 2 nights"></div><div class="q"><label for="f-offer-expiration">Book by date</label><input id="f-offer-expiration" name="offerExpiration" type="date"></div><div class="q"><label for="f-offer-link">Direct booking link</label><input id="f-offer-link" name="offerLink" type="url" inputmode="url" autocapitalize="none" placeholder="https://..."></div><div class="q"><label for="f-offer-terms">Terms, residency eligibility, and limits</label><textarea id="f-offer-terms" name="offerTerms" rows="4" placeholder="California residents only; which nights and fees qualify; blackout dates or use limit; whether other offers can be combined."></textarea><p class="hint">Only provide codes you own and authorize for public use. Tell us if an offer changes or sells out.</p></div></fieldset>
+</div>
+<fieldset><legend>How to reach you</legend>
 <div class="q"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-<div class="q"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-email" required><p class="hint" id="h-email">We’ll email you about your listing and about Affordable West Beach Org, our group of rental owners.</p></div>
+<div class="q"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="h-email" required><p class="hint" id="h-email">We’ll use it to write to you about what you ticked above, and about Affordable West Beach Org, our group of rental operators.</p></div>
 </fieldset>
 <p class="how">Your answers go to Affordable West Beach Org through Web3Forms, a form service that emails them to us and keeps a copy. <a href="https://web3forms.com/privacy" rel="noopener">How Web3Forms handles data</a></p>
 <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Send my listing</button>
+<button class="btn" type="submit">Send</button>
 </form>
 <section id="done" class="after" tabindex="-1" aria-labelledby="done-h" hidden>
 <h2 id="done-h">Thank you, we have your details</h2>
-<p>We’ll look at your rental before we add it or turn on its icons, and we’ll email you if we have a question.</p>
+<p id="done-member" hidden>We’ll email you about the group.</p>
+<p id="done-listing" hidden>We’ll look at your rental before we add it or turn on its icons, and we’ll email you if we have a question.</p>
 <p><a href="index.html">Back to Affordable West Beach</a></p>
 </section>
 <section id="ready" class="after" tabindex="-1" aria-labelledby="ready-h" hidden>
 <h2 id="ready-h">Your email is written, not sent</h2>
-<p id="ready-how">Open it, check your answers, then press Send there. We’ll look at your rental before we add it.</p>
+<p id="ready-how">Open it, check your answers, then press Send there.</p>
 <p><a class="btn" id="ready-open" href="#ready">Open it in my mail app</a></p>
 <p>No mail app, or nothing opened? Copy your answers and email them to <b>themarlowesb@gmail.com</b>.</p>
 <label for="ready-text">Your answers</label>
@@ -162,19 +171,30 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
   var TO='themarlowesb@gmail.com', KEY='911767e1-bb67-478d-a5ac-1354829bff78'; // the form's public ID, not a secret
   var $=function(i){return document.getElementById(i)}, f=$('join'), err=$('join-err');
   var val=function(n){return f.elements[n].value.trim()}, tick=function(n){return f.elements[n].checked?'Yes':'Not ticked'};
-  var requestedRental=new URLSearchParams(window.location.search).get('rental'); if(requestedRental)f.elements.rental.value=requestedRental.slice(0,200); function problems(){
+  var listing=function(){return f.elements.listing.checked}, show=function(){$('listing').hidden=!listing()};
+  var subject=function(){return listing()?'West Beach listing: '+val('rental'):'West Beach member: '+val('name')};
+  var requestedRental=new URLSearchParams(window.location.search).get('rental'); if(requestedRental)f.elements.rental.value=requestedRental.slice(0,200);
+  if(requestedRental||location.hash==='#offer')f.elements.listing.checked=true; // links from a rental on the home page
+  show();f.elements.listing.addEventListener('change',show);window.addEventListener('pageshow',show);
+  if(location.hash==='#offer')$('offer').scrollIntoView();
+  function problems(){
     var p=[], need=function(bad,n,msg){if(bad)p.push([f.elements[n],msg])};
+    need(!f.elements.member.checked&&!listing(),'member','a tick for joining, listing a rental, or both');
+    if(listing()){
     need(!val('rental'),'rental','the name of the rental');
     need(!/^\S+\.\S{2,}$/.test(val('site')),'site','the link to its website');
     need(!val('where'),'where','its street or area');
     need(!/^[1-9]\d*$/.test(val('units')),'units','how many units there are, as a whole number');
     need(!/\d/.test(val('sleeps')),'sleeps','how many guests each unit sleeps');
+    }
     need(!val('name'),'name','your name');
     need(!val('email')||!f.elements.email.checkValidity(),'email','an email address we can write to');
-    if(['offerDiscount','offerCode','offerDates','offerUnits','offerExpiration','offerLink','offerTerms'].some(function(n){return !!val(n)})){need(!val('offerDiscount'),'offerDiscount','the discount or rate');need(!val('offerCode'),'offerCode','the public coupon code');need(!val('offerDates'),'offerDates','eligible stay dates');need(!val('offerUnits'),'offerUnits','eligible units and stay length');need(!val('offerExpiration'),'offerExpiration','the book-by date');need(!/^https:\/\//i.test(val('offerLink'))||!f.elements.offerLink.checkValidity(),'offerLink','a direct HTTPS booking link');need(!val('offerTerms'),'offerTerms','the offer’s eligibility and terms')} return p;
+    if(listing()&&['offerDiscount','offerCode','offerDates','offerUnits','offerExpiration','offerLink','offerTerms'].some(function(n){return !!val(n)})){need(!val('offerDiscount'),'offerDiscount','the discount or rate');need(!val('offerCode'),'offerCode','the public coupon code');need(!val('offerDates'),'offerDates','eligible stay dates');need(!val('offerUnits'),'offerUnits','eligible units and stay length');need(!val('offerExpiration'),'offerExpiration','the book-by date');need(!/^https:\/\//i.test(val('offerLink'))||!f.elements.offerLink.checkValidity(),'offerLink','a direct HTTPS booking link');need(!val('offerTerms'),'offerTerms','the offer’s eligibility and terms')} return p;
   }
   function answers(){
-    return [['Rental',val('rental')],['Website',val('site')],['Street or area',val('where')],['Units',val('units')],['Guests per unit',val('sleeps')],
+    var join=['Join Affordable West Beach Org',tick('member')];
+    if(!listing())return [join,['Name',val('name')],['Email',val('email')]];
+    return [join,['Rental',val('rental')],['Website',val('site')],['Street or area',val('where')],['Units',val('units')],['Guests per unit',val('sleeps')],
       ['Full kitchen in every unit',tick('kitchen')],['Midweek discount for Californian families, every unit',tick('midweek')],['Hotel tax paid for every unit',tick('tax')],
       ['Name',val('name')],['Email',val('email')],['Offer discount or rate',val('offerDiscount')],['Public coupon code',val('offerCode')],['Offer dates',val('offerDates')],['Eligible units and stay length',val('offerUnits')],['Book by',val('offerExpiration')],['Direct booking link',val('offerLink')],['Offer terms',val('offerTerms')]];
   }
@@ -190,19 +210,19 @@ legend span,.q label span{font:400 17px Jost,sans-serif;margin-left:6px}
     if(KEY)send();else email();
   });
   function email(){ // writes the answers into an email for the owner to send
-    var body='Hi Sean,\n\nHere are the details for our listing on affordablewestbeach.com.\n\n'+answers().map(function(a){return a.join(': ')}).join('\n');
+    var body='Hi Sean,\n\nHere are my details for Affordable West Beach.\n\n'+answers().map(function(a){return a.join(': ')}).join('\n');
     $('ready-text').value=body;$('ready-said').textContent='';
-    $('ready-open').href='mailto:'+TO+'?subject='+encodeURIComponent('West Beach listing: '+val('rental'))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+    $('ready-open').href='mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
     $('ready').hidden=false;$('ready').focus();
   }
   function send(){
     var b=f.querySelector('button[type=submit]'), label=b.textContent, stop=new AbortController(), t=setTimeout(function(){stop.abort()},20000);
-    var d={access_key:KEY,subject:'West Beach listing: '+val('rental'),from_name:'Affordable West Beach',botcheck:f.elements.botcheck.checked};
+    var d={access_key:KEY,subject:subject(),from_name:'Affordable West Beach',botcheck:f.elements.botcheck.checked};
     answers().forEach(function(a){d[a[0]==='Email'?'email':a[0]]=a[1]});
     b.disabled=true;b.textContent='Sending';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),signal:stop.signal})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw 0})})
-      .then(function(){f.reset();f.hidden=true;$('ready').hidden=true;$('done').hidden=false;$('done').focus()})
+      .then(function(){$('done-member').hidden=!f.elements.member.checked;$('done-listing').hidden=!listing();f.reset();f.hidden=true;$('ready').hidden=true;$('done').hidden=false;$('done').focus()})
       .catch(function(){ // everything typed stays in the form
         email();err.textContent='We couldn’t confirm that your details reached us. They’re still here, so you can try again, or send them by email below.';err.hidden=false;err.focus();
       })
